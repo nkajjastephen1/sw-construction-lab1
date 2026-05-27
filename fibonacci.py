@@ -11,7 +11,6 @@ PEP 8 coding standards. Read the docstring carefully before you begin.
 #   - Must include a complete Google-style docstring
 #   - Must pass all tests in test_fibonacci.py
 
-
 def fibonacci(n):
     """Calculate the nth Fibonacci number.
 
@@ -34,5 +33,15 @@ def fibonacci(n):
         >>> fibonacci(6)
         8
     """
-    # TODO: Replace this with your implementation
-    raise NotImplementedError("fibonacci() is not yet implemented.")
+    if not isinstance(n, int):
+        raise TypeError("n must be an integer.")
+    if n < 0:
+        raise ValueError("n must be >= 0.")
+    if n in (0, 1):
+        return n
+
+    a = 0
+    b = 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
